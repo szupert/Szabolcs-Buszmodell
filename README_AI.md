@@ -1,3 +1,21 @@
+# Szabolcs buszmodell — V0.4 checkpoint (2026-12-17)
+
+## Aktuális
+- Publikus GitHub repó: https://github.com/szupert/Szabolcs-Buszmodell
+- Gyökér index.html: V0.4, commit 6cc55964f78a90f87c0fb1875c952ab7514a0ade, blob e3e9a9f33774deb3a758371d09a82da008504454. A visszaolvasás byte-tartalom szerint egyezik.
+- Alapértelmezés: teljes vármegye (befoglaló téglalap), teljes szolgáltatási nap, OSM alaptérkép HTTPS-en, valós GTFS automatikus importkísérlet; mesterséges demo csak külön gombbal.
+- Két önálló GTFS ZIP feldolgozása, forrásonkénti ID-névtér, vonalkereső és vonalszűrő; csak beérkezett adatokból képzett térképi hálózat. A diagnosztikai rétegek kapcsolhatók, a hálózat alapból látható.
+- Alternatív forrás: GTFS Zone / Transitous katalógus. Helyi: https://sites.gtfs.zone/mav-szemelyszallitasi-zrt-nyiregyhaza/ (64 route rekord, 2689 trip, 524 stop); helyközi: https://sites.gtfs.zone/mav-szemelyszallitasi-zrt-helykozi-busz/ (országos). A katalógusban 2026-12-14—2027-03-15 időszak, változhat.
+- Build: src/editor_v04.html, src/map_panel.html, src/map_engine.js, build.py. Az összeállítás reprodukálhatósága karakterpontosan ellenőrizve. V0.2 forrás érintetlen.
+
+## Validálás és nyitott feladat
+- Két beágyazott JS syntax PASS; GitHub visszaolvasás PASS. Valós ZIP feldolgozása és élő Pages megjelenítés NEM validált.
+- Terminál új forrásra DNS-hibát adott; a böngésző megnyitotta a katalógust, a ZIP letöltés alatt a kapcsolat megszakadt. Nem ismételni azonos úton. Korábbi Transitland letöltési engedély elutasítva, ezt nem megkerülni.
+- A két forrás ZIP-e nincs a GitHub tárolóban. A webes program közvetlenül a megadott másik forrásokat olvassa; CORS/letöltési hiba esetén mindkét ZIP kézi importja szükséges. A forrás által engedett újraközlési feltételek ellenőrzése előtt nincs állandó adatmásolat.
+- Valódi nyári GTFS szükséges. Lefedettség geometriai becslés, nem lakott területi elemzés; vármegyei poligon és népességadat opcionális. Átszállások még nem teljesen összekapcsoltak a külön GTFS-ek között. Túlkapacitás és forgalmi torlódás igazolásához utas/GPS adat kell.
+- Következő: a két valódi ZIP megszerzése, első teljes import futtatása, duplikáció és teljesség ellenőrzése, valódi adatszámok rögzítése, county polygon és szezonális adatok. Ezután költségsemleges optimalizáció valós járműfordulókkal.
+
+## V0.3 történeti checkpoint
 # Szabolcs buszmodell — V0.3 checkpoint (2026-12-17)
 
 ## Aktuális kiadás
