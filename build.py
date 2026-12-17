@@ -2,7 +2,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 src = root / "src"
-base = (src / "editor_v02.html").read_text(encoding="utf-8").replace("V0.2", "V0.3")
+base = (src / "editor_v04.html").read_text(encoding="utf-8")
 panel = (src / "map_panel.html").read_text(encoding="utf-8")
 css, body = panel.split("</style>", 1)
 base = base.replace("</head>", css + "</style></head>", 1).replace("<main>", "<main>" + body, 1)
